@@ -30,6 +30,7 @@ from qc_dms import kiem_dms_su_kien_vs_frame, kiem_dms_ear, kiem_dms_mar_kich_ba
 from qc_bai3 import kiem_bai3_cau_truc, kiem_bai3_vi_tri
 from qc_hoso import (kiem_hoso_danh_tinh_co_ban, kiem_hoso_phieu,
                      kiem_hoso_chia_tap_ma_tran, kiem_hoso_danh_tinh_nang_cao)
+from qc_oms import kiem_oms_mat_na, kiem_oms_pose, kiem_oms_nang_cao
 
 FLAGS = []
 def flag(phan, doi_tuong, vi_tri, quy_tac, muc, bai, chi_tiet):
@@ -191,7 +192,7 @@ def todo6_bai2_mat_na(L):
     - hai mặt nạ trùng nhau > 30% diện tích mặt nạ nhỏ hơn.
     Gợi ý: vẽ polygon ra ảnh nhị phân bằng PIL.ImageDraw.polygon rồi so pixel (numpy).
     """
-    pass
+    kiem_oms_mat_na(L, flag)
 
 def todo7_bai4_pose(L):
     """TODO-7 (Bài 4, pose 17 điểm, L = trái ảnh = số lẻ).
@@ -200,7 +201,7 @@ def todo7_bai4_pose(L):
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
     - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
     """
-    pass
+    kiem_oms_pose(L, flag)
 
 # =====================================================================
 # TUỲ CHỌN (+)
@@ -219,7 +220,7 @@ def tuychon_oms_nang_cao(L):
     """(+) seat theo hông (trung điểm pose 12–13 nằm trong vùng ghế nào, so_do_ghe.json);
     belt=fastened mà hai vai không Visible; person nằm trong box child_seat nhưng khác seat;
     child_seat không có trẻ -> ứng viên 'ghế trống hay thiếu nhãn trẻ' (mức thấp, phải mở ảnh)."""
-    pass
+    kiem_oms_nang_cao(L, flag)
 
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
