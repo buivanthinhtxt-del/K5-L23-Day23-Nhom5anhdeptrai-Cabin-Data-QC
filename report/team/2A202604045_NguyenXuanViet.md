@@ -21,7 +21,7 @@ Theo phân công tại `TEAM.md`, em phụ trách **TODO-5 (Bài 3, Facial Landm
 3. **Kết quả chấm thử trên lô luyện `luyen/CAB-L01`** (`cham_report.py`):
    - Lỗi bắt buộc Bài 3: bắt **3/3** (`CAB-L01-004` đảo trái/phải, `CAB-L01-007` trùng point, `CAB-L01-008` Occluded+Outside).
    - Điểm cộng Bài 3: bắt **2/2** (`CAB-L01-002` nhảy điểm, `CAB-L01-011` điểm ngoài hộp). Không có điểm cộng nào của `thu_tu_doc` trong đáp án.
-   - Toàn lô luyện (khi chỉ có phần Bài 3 của em, trước lúc nhóm ghép đủ TODO): bắt buộc precision 38,9%, recall 53,8% (14/26), phần lớn lỗi bỏ lọt thuộc `hoso` và `oms`. Sau khi nhóm ghép đủ TODO-1…7: precision bắt buộc **100%**, recall bắt buộc **100% (26/26)**, 40/40 điểm script.
+   - Toàn lô luyện, chạy lại trên bản repo hiện tại (commit `f527fed`, đã ghép đủ TODO-1…7): precision bắt buộc **100%**, recall bắt buộc **100% (26/26)**, 40/40 điểm script. Lúc em mới chỉ có phần Bài 3 (trước khi ghép `hoso` và `oms`), kết quả là precision 38,9%, recall 53,8% (14/26); số này không còn là kết quả hiện tại.
    - Điểm cộng toàn lô: recall 5/5 ở bản cuối, precision 26,3%. Lý do precision thấp chủ yếu là 9 cờ `nhay_diem` nhầm, phần lớn quanh frame 160 và 191 của `cab_9002`.
 4. **Xác nhận cờ trên lô chấm `lo/CAB-B01`:** chạy `kiem_cabin.py` (bản cuối ghép đủ TODO-1…7 ra 82 cờ), chọn 5 cờ Bài 3/DMS và mở từng frame bằng `src/xem.py dms`. Kết quả ghi trong `ket-qua/issue_viet.csv`, ảnh bằng chứng ở `ket-qua/issue/dms_cab_1002_f45.png`, `dms_cab_1005_f205.png`, `dms_cab_1006_f50.png`, `dms_cab_1006_f225.png`, `dms_cab_1007_f90.png`.
 
