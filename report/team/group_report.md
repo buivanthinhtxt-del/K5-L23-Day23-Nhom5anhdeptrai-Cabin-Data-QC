@@ -21,10 +21,10 @@ Người lập: **Bùi Văn Thịnh (`2A202604040`) — Nhóm `Nhom5anhdeptrai`*
   - **24 lỗi thật (`loi_that`)**, **1 ca hợp lệ (`hop_le`: `T-010` — `cab_1006` đoạn `122-188` mặt ngửa `head=up` với camera `taplo`)**, và **1 ca lỗi dữ liệu cần xem thêm video gốc (`can_xem_them`: `V-004` — `cab_1006` đoạn `220-230` điểm 27 vừa `occluded=1` vừa `outside=1`)**.
   - **Precision ước lượng trên mẫu đã chốt:** `24 / 25 = 96,0%` *(hoặc `24 / 26 = 92,3%` nếu tính trên toàn bộ 26 dòng mở kiểm; lưu ý riêng cụm `nhay_diem` trên `cab_1002` có 8 cờ biên tại `f=30` và `f=61` là hệ quả phái sinh từ lỗi `dao_trai_phai` `30-60` ở `V-001`)*.
 - **Mẫu kiểm tay ngoài cờ (ảnh/clip/dòng KHÔNG bị gắn cờ):** Đã kiểm ngẫu nhiên **10 mục sạch cờ**, gồm:
-  - 4 dòng Hồ sơ (`cab_1001.mp4`, `cab_2019.mp4` có ghi chú bẫy `"GPS tắt khi thu"`, `cab_2100.mp4`, `syn_0004.png`);
-  - 3 đoạn frame DMS (`cab_1001 f=40`, `cab_1003 f=50`, `cab_1005 f=60` nói chuyện `mouth=talk`);
-  - 3 ảnh OMS (`oms_0001`, `oms_0002`, `oms_0004` mở bằng `src/xem.py`).
-  - **Kết quả mẫu ngoài cờ:** Thấy **0 lỗi** trên 10 mục này (ước lượng lỗi lọt trên các miền đã có rule kiểm ≈ thấp, `< 5%`); lỗi mặt nạ dây và Pose 17 điểm trên OMS nay đã được quét bởi `qc_oms.py` (xem mục 3).
+  - 4 dòng Hồ sơ (`cab_1001.mp4`, `cab_2019.mp4` có ghi chú bẫy `"GPS tắt khi thu"`, `cab_2100.mp4`, `syn_0004.png`) — đối chiếu `manifest.csv`, `phieu_dong_y.csv` (phiếu `hieu_luc`, đủ tick), `nguoi_tham_gia.csv` và `chia_tap.csv`; **chưa xem video**. `cab_2019` không có toạ độ GPS nên không phải lỗi lộ vị trí;
+  - 3 đoạn frame DMS (`cab_1001 f=40`, `cab_1003 f=50`, `cab_1005 f=60`) mở bằng `src/xem.py`: nhãn `eye`/`mouth` khớp hình (f=50 mắt nhắm, f=60 đang nói);
+  - 3 ảnh OMS (`oms_0001`, `oms_0002`, `oms_0004`) mở bằng `src/xem.py`: dây an toàn, mặt nạ, nhãn ghế khớp hình.
+  - **Kết quả mẫu ngoài cờ:** Thấy **0 lỗi** trên 10 mục này. Đây là kiểm tra trên 10 mẫu, không phải thống kê, nên không dùng để ước lượng tỷ lệ lỗi lọt.
 
 ## 3. Rủi ro đã biết (nói thật phần còn lọt)
 - **Loại lỗi script hiện chưa thấy được:**
