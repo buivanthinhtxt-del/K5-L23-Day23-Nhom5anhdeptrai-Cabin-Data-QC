@@ -49,7 +49,7 @@ def gop_frame(frames, gap=1):
 # Nạp lô — đã viết sẵn, không cần sửa
 # =====================================================================
 def nap_lo(lo):
-    L = {}
+    L = {"lo": lo}                                     # đường dẫn lô: qc_oms cần mở ảnh để xem lòng ghế trẻ em
     hd, dd, od = (os.path.join(lo, x) for x in ("hoso", "dms", "oms"))
     L["manifest"] = doc_csv(os.path.join(hd, "manifest.csv"))
     L["nguoi"] = {r["person_id"]: r for r in doc_csv(os.path.join(hd, "nguoi_tham_gia.csv"))}
