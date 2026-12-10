@@ -4,12 +4,17 @@ Phụ trách: Trần Thành Hùng (2A202603247) · Nhom5anhdeptrai · Day 23 (nh
 Quy ước: seatbelt = lớp COCO 'seatbelt' (part diagonal | lap, attributes.seat); pose lấy từ pose_points.csv
 (L = trái ảnh = số lẻ); vùng ghế lấy từ so_do_ghe.json của chính lô (không nhớ theo Day 22).
 """
+import os
+
 import numpy as np
 from PIL import Image, ImageDraw
 
 from cabin_chuan import MOC_DAU, NGUONG_POSE_VISIBLE
 
 NGUONG_MASK_TRUNG = 0.30          # hai mặt nạ trùng > 30% diện tích mặt nạ nhỏ hơn
+# Lòng ghế trẻ em trống là mảng xám phẳng (std độ sáng ≈ 3); có trẻ thì có đầu/thân/tay (std ≈ 23–27).
+# Đo trên cả CAB-L01 và CAB-B01; 10 nằm xa cả hai nhóm.
+NGUONG_STD_GHE_CO_NGUOI = 10
 UNCERTAIN = "UNCERTAIN_SCOPE"
 
 
@@ -122,6 +127,15 @@ def _ghe_chua(vung, xy):
     return None
 
 
+def _long_ghe_co_nguoi(L, img, bbox):
+    """Ảnh trong lòng ghế (bỏ 20% trên/dưới, 25% hai bên để tránh viền ghế) có hình người không."""
+    ten_file = next(i["file_name"] for i in L["coco"]["images"] if i["id"] == img)
+    g = np.asarray(Image.open(os.path.join(L["lo"], "oms", "anh", ten_file)).convert("L"), dtype=float)
+    x, y, w, h = bbox
+    long_ghe = g[int(y + h * .2):int(y + h * .8), int(x + w * .25):int(x + w * .75)]
+    return long_ghe.size > 0 and long_ghe.std() > NGUONG_STD_GHE_CO_NGUOI
+
+
 def kiem_oms_nang_cao(L, flag):
     """seat_theo_hong, belt_khong_can_cu, ghe_tre_lech, ghe_tre_khong_tre (mức thấp, phải mở ảnh)."""
     ten = L["ten_lop"]
@@ -149,6 +163,8 @@ def kiem_oms_nang_cao(L, flag):
                 if p.get("attributes", {}).get("seat") != seat:
                     flag("oms", img, f"ann={cs['id']};{p['id']}", "ghe_tre_lech", "tb", "Bài 1 (+)",
                          f"person nằm trong child_seat {seat} nhưng seat={p.get('attributes', {}).get('seat')}")
-            if not trong and not any(p.get("attributes", {}).get("seat") == seat for p in persons):
-                flag("oms", img, f"ann={cs['id']}", "ghe_tre_khong_tre", "thap", "Bài 1 (+)",
-                     f"child_seat {seat} không có person: ghế trống hay thiếu nhãn trẻ? (mở ảnh)")
+            # Không có nhãn person: ghế trống (hợp lệ) hay trẻ thiếu nhãn? Nhãn không phân biệt được -> nhìn lòng ghế.
+            if (not trong and not any(p.get("attributes", {}).get("seat") == seat for p in persons)
+                    and _long_ghe_co_nguoi(L, img, cs["bbox"])):
+                flag("oms", img, f"ann={cs['id']}", "ghe_tre_khong_tre", "tb", "Bài 1 (+)",
+                     f"child_seat {seat} có hình người trong lòng ghế nhưng không có box person: nghi thiếu nhãn trẻ (mở ảnh)")
