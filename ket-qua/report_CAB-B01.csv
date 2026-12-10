@@ -60,15 +60,11 @@ dms,cab_1003,,lech_kich_ban,tb,DMS (+),kịch bản DMS-03 kỳ vọng [eyes_clo
 dms,cab_1005,,lech_kich_ban,tb,DMS (+),kịch bản DMS-05 kỳ vọng [0] nhưng events.csv có [eyes_closed=1]
 dms,cab_1007,,lech_kich_ban,tb,DMS (+),kịch bản DMS-07 kỳ vọng [eyes_closed=1] nhưng events.csv có [eyes_closed=2]
 oms,3,ann=18,seat_theo_hong,tb,Bài 1 × Bài 4 (+),hông ở vùng S4 nhưng seat=S5 (seat tính theo hông)
-oms,10,ann=63,ghe_tre_khong_tre,thap,Bài 1 (+),child_seat S3 không có person: ghế trống hay thiếu nhãn trẻ? (mở ảnh)
 oms,15,ann=107,seat_theo_hong,tb,Bài 1 × Bài 4 (+),hông ở vùng S4 nhưng seat=S5 (seat tính theo hông)
 oms,15,ann=106;107,ghe_tre_lech,tb,Bài 1 (+),person nằm trong child_seat S4 nhưng seat=S5
-oms,18,ann=128,ghe_tre_khong_tre,thap,Bài 1 (+),child_seat S5 không có person: ghế trống hay thiếu nhãn trẻ? (mở ảnh)
 oms,33,ann=219,belt_khong_can_cu,tb,Bài 1 (+),belt=fastened nhưng hai vai không Visible — phải là unknown nếu không thấy dây
-oms,36,ann=237,ghe_tre_khong_tre,thap,Bài 1 (+),child_seat S3 không có person: ghế trống hay thiếu nhãn trẻ? (mở ảnh)
-oms,37,ann=242,ghe_tre_khong_tre,thap,Bài 1 (+),child_seat S4 không có person: ghế trống hay thiếu nhãn trẻ? (mở ảnh)
+oms,36,ann=237,ghe_tre_khong_tre,tb,Bài 1 (+),child_seat S3 có hình người trong lòng ghế nhưng không có box person: nghi thiếu nhãn trẻ (mở ảnh)
 oms,38,ann=246,seat_theo_hong,tb,Bài 1 × Bài 4 (+),hông ở vùng S3 nhưng seat=S4 (seat tính theo hông)
-oms,39,ann=257,ghe_tre_khong_tre,thap,Bài 1 (+),child_seat S4 không có person: ghế trống hay thiếu nhãn trẻ? (mở ảnh)
 dms,cab_1001,180-181,nhay_diem,tb,Bài 3 (+),skeleton moingoai nhảy > 10% bề rộng mặt trong 2 frame
 dms,cab_1002,30-30,nhay_diem,tb,Bài 3 (+),skeleton longmayphai nhảy > 10% bề rộng mặt trong 1 frame
 dms,cab_1002,61-61,nhay_diem,tb,Bài 3 (+),skeleton longmayphai nhảy > 10% bề rộng mặt trong 1 frame
