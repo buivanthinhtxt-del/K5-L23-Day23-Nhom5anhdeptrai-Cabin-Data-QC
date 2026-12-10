@@ -21,6 +21,11 @@ Theo phân công tại `TEAM.md`, em đảm nhận vai trò **Nhóm trưởng** 
    - Trên lô luyện `luyen/CAB-L01` (`cham_report.py`): đạt **11/11 (100%)** lỗi `hoso` bắt buộc (`ten_that`, `gps`, `thieu_phieu`, `phieu_da_rut`, `phieu_thieu_muc`, `synth_trong_test` ×2, `ro_ri_nguoi`, `o_thieu` ×3) và **0 cờ nhầm** trên hai bẫy hợp lệ (`CAB-L01-032` ghi chú `"GPS tắt"` và `CAB-L01-039` 21 ảnh `syn_*` để trống `consent_id`).
    - Trên lô chấm `lo/CAB-B01`: phát hiện **29 cờ `hoso`** (bao gồm đủ 3 cờ điểm cộng danh tính nâng cao: `tran.thi.binh_dms03.mp4`, `cab_2078.mp4`, `cab_2276.mp4`; cùng mẫu đối chứng hợp lệ `cab_2019.mp4` ghi `"GPS tắt khi thu"` không bị cờ). Đã tra cứu trực tiếp các bảng CSV và ghi **8 dòng xác nhận chi tiết (`T-001` đến `T-008`)** tại `ket-qua/issue_thinh.csv`.
 
+5. **Phần việc nhận từ Phạm Phú Nguyên Hưng (đã rời nhóm):**
+   - Test `luyen/CAB-L01` với `cham_report.py`: bắt buộc precision **100%**, recall **100%** (26/26), điểm script 40/40, vượt mục tiêu Recall ≥ 85% và Precision ≥ 75%.
+   - Viết `ket-qua/prompt_ai.md` (prompt, 5 ca sai, 5 ca đúng, kết quả thử).
+   - Kiểm mẫu ngoài cờ và tổng hợp Ô 4 (`report/team/group_report.md`), gồm quyết định lô Rework.
+
 ## Điều rút ra
 
 - **Cùng là cờ phiếu đồng ý nhưng hướng xử lý pháp lý hoàn toàn khác nhau (`T-002`, `T-003`, `T-004`):**
