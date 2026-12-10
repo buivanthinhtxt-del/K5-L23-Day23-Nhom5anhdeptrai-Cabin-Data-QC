@@ -1,6 +1,6 @@
 # Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
-Người lập: Nhóm Nhom5anhdeptrai (phần tổng hợp do Bùi Văn Thịnh phụ trách, kế thừa từ Phạm Phú Nguyên Hưng đã rời nhóm)   Ngày: 09/12/2026   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người lập: Nhóm Nhom5anhdeptrai (phần tổng hợp do Bùi Văn Thịnh phụ trách)   Ngày: 09/12/2026   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
 Số liệu lấy từ `ket-qua/report_CAB-B01.csv` (82 cờ), sinh bằng `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`. Danh sách issue: [`ket-qua/issue_list.csv`](../../ket-qua/issue_list.csv) (35 dòng).
 
