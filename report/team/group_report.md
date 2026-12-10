@@ -2,22 +2,22 @@
 
 Người lập: Nhóm Nhom5anhdeptrai (phần tổng hợp do Bùi Văn Thịnh phụ trách)   Ngày: 09/12/2026   Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
 
-Số liệu lấy từ `ket-qua/report_CAB-B01.csv` (82 cờ), sinh bằng `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`. Danh sách issue: [`ket-qua/issue_list.csv`](../../ket-qua/issue_list.csv) (39 dòng).
+Số liệu lấy từ `ket-qua/report_CAB-B01.csv` (78 cờ), sinh bằng `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`. Danh sách issue: [`ket-qua/issue_list.csv`](../../ket-qua/issue_list.csv) (39 dòng).
 
 ## 1. Máy quét gì
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 |---|---|---|---|
 | Hồ sơ (manifest, phiếu, chia tập, ma trận) | 354 dòng manifest (300 real, 54 synthetic), 56 phiếu, 110 người | 29 | 26 |
 | DMS (frame, sự kiện, Bài 3) | 8 clip / 2.880 frame, 11 sự kiện, 143.695 dòng điểm Bài 3 | 33 | 17 |
-| OMS (Bài 1, 2, 4) | 40 ảnh / 264 nhãn, 1.632 dòng pose | 20 | 9 |
-| **Tổng** | | **82** | **52** |
+| OMS (Bài 1, 2, 4) | 40 ảnh / 264 nhãn, 1.632 dòng pose | 16 | 9 |
+| **Tổng** | | **78** | **52** |
 
 Trên lô luyện CAB-L01, script đạt recall bắt buộc 100% (26/26) và precision bắt buộc 100% (`cham_report.py`: 40/40 điểm script, điểm cộng recall 5/5). Máy quét chỉ đặt câu hỏi, người xem ảnh mới quyết.
 
 ## 2. Người xem gì
-- Đã mở ảnh/video/bảng: **39 cờ** (cách chọn: tất cả 9 cờ OMS mức cao + 9 cờ OMS nâng cao, gồm đủ 5 cờ `ghe_tre_khong_tre`; DMS 13 cờ trải đủ 8 clip, gồm EAR, sự kiện, MAR và Bài 3; hồ sơ 8 cờ gồm phiếu, danh tính, chia tập, ma trận). Chi tiết ở `ket-qua/issue_list.csv`, ảnh ở `ket-qua/issue/`.
-- Trong số đã mở: **34 lỗi thật**, 4 hợp lệ (`H-014`, `H-016`…`H-018`, ghế trẻ em trống), 1 chưa chốt (`V-004`, điểm 27 Occluded + Outside cần xem video)  ->  precision ước lượng = 34/39 ≈ **87%**. Mẫu thiên về cờ mức cao nên con số này cao hơn precision toàn lô; cờ mức tb/thấp chưa mở hết (xem mục 3).
-- Mẫu kiểm tay ngoài cờ (ảnh/clip KHÔNG bị cờ): **9 mục** (6 ảnh OMS `oms_0001, 0006, 0013, 0022, 0029, 0035` trong 22 ảnh không có cờ; 3 frame DMS `cab_1002` f300, `cab_1006` f300, `cab_1008` f40), thấy **0 lỗi** -> ước lượng lỗi lọt ≈ 0/9. Mẫu quá nhỏ, chưa đủ để nói lô không còn lỗi lọt. Hồ sơ chưa có mẫu kiểm tay ngoài cờ (script quét 100% dòng nhưng người chưa đối chiếu ngẫu nhiên).
+- Đã mở ảnh/video/bảng: **35 cờ** (cách chọn: tất cả 9 cờ OMS mức cao + 5 cờ OMS nâng cao; DMS 13 cờ trải đủ 8 clip, gồm EAR, sự kiện, MAR và Bài 3; hồ sơ 8 cờ gồm phiếu, danh tính, chia tập, ma trận). Chi tiết ở `ket-qua/issue_list.csv`, ảnh ở `ket-qua/issue/`.
+- Trong số đã mở: **34 lỗi thật**, 0 hợp lệ, 1 chưa chốt (`V-004`, điểm 27 Occluded + Outside cần xem video)  ->  precision ước lượng = 34/35 ≈ **97%**. Mẫu thiên về cờ mức cao nên con số này cao hơn precision toàn lô; cờ mức tb/thấp chưa mở hết (xem mục 3).
+- Mẫu kiểm tay ngoài cờ (ảnh/clip KHÔNG bị cờ): **13 mục** (10 ảnh OMS `oms_0001, 0006, 0010, 0013, 0018, 0022, 0029, 0035, 0037, 0039` trong 26 ảnh không có cờ, gồm 4 ghế trẻ em trống `H-014`, `H-016`…`H-018`; 3 frame DMS `cab_1002` f300, `cab_1006` f300, `cab_1008` f40), thấy **0 lỗi** -> ước lượng lỗi lọt ≈ 0/13. Mẫu quá nhỏ, chưa đủ để nói lô không còn lỗi lọt. Hồ sơ chưa có mẫu kiểm tay ngoài cờ (script quét 100% dòng nhưng người chưa đối chiếu ngẫu nhiên).
 - Hai mẫu hợp lệ đối chứng đã tìm thấy: `oms_0022` (cánh tay bắt ngang dây, mặt nạ có khoảng cắt quanh tay nên `mat_na_phu_tay` không cờ) và `oms_0029` (người bị che đã ghi `UNCERTAIN_SCOPE` nên `pose_thieu_scope` không cờ).
 
 ## 3. Rủi ro đã biết (nói thật phần còn lọt)
@@ -25,7 +25,7 @@ Trên lô luyện CAB-L01, script đạt recall bắt buộc 100% (26/26) và pr
 - Quy tắc còn báo nhầm nhiều:
   - `nhay_diem` (10 cờ mức tb trên B01; trên lô luyện 9/10 là nhầm): cả khuôn mặt dịch chuyển ở biên đoạn lỗi nên bị tính là điểm nhảy. Định sửa: bỏ cờ nằm sát biên đoạn đã có cờ khác.
   - `lech_kich_ban` (3 cờ B01; 2 nhầm trên lô luyện): đếm tổng số sự kiện nên bắt lẫn ca đã có cờ gốc. Định sửa: chỉ giữ khi không có cờ đoạn cùng clip.
-  - `ghe_tre_khong_tre` (5 cờ mức thấp): đã mở cả 5 ảnh. 4 ghế trống hợp lệ (`H-014`, `H-016`…`H-018`), 1 **lỗi thật** (`H-015`, ảnh 36: trẻ trong ghế S3 không có box person). Ca lỗi thật cũng không có box person hay item nào chồng lên, nên **không** lọc cờ theo điều kiện đó: script không phân biệt được ghế trống với trẻ thiếu nhãn, cờ giữ mức thấp và bắt buộc mở ảnh.
+  - `ghe_tre_khong_tre` **đã sửa**: bản cũ cờ cả 5 ghế trẻ em không có nhãn person (mức thấp). Mở cả 5 ảnh: 4 ghế trống hợp lệ (`H-014`, `H-016`…`H-018`), 1 **lỗi thật** (`H-015`, ảnh 36: trẻ trong ghế S3 không có box person). Nhãn không phân biệt được hai ca này (ca lỗi thật cũng không có person/item chồng lên), nên script nay đo độ lệch chuẩn độ sáng trong lòng ghế: trống ≈ 3, có trẻ ≈ 23–27, ngưỡng 10. Chỉ còn cờ ảnh 36 (mức tb); trên lô luyện vẫn bắt `thieu_tre`, hết 2 cờ nhầm ghế trống. Rủi ro: ngưỡng đo trên ảnh mô phỏng, ảnh thật (đồ chơi, chăn trong ghế) có thể cờ nhầm, cần đo lại.
   - `thieu_mat_na` bỏ qua người có `occluded=True` (dây bị che): có thể bỏ lọt ca thiếu mặt nạ thật ở người bị che một phần.
 - Cờ mức tb và thấp chưa mở: `thu_tu_doc` (1 cờ `cab_1006` 122-188) và phần lớn `nhay_diem`.
 
@@ -43,4 +43,4 @@ Trên lô luyện CAB-L01, script đạt recall bắt buộc 100% (26/26) và pr
   3. Sửa chia tập P002, đưa 3 ảnh synthetic về train; thu bổ sung tối thiểu 15 clip thật cho 3 ô khẩu trang.
   4. Sửa nhãn DMS và điểm Bài 3 theo `L-001`…`V-005`; chốt `V-004` sau khi xem video.
   5. Sửa nhãn OMS theo `H-001`…`H-013`, `H-015` (gán person child cho trẻ ở ảnh 36); mở nốt các cờ mức tb và thấp còn lại ở mục 3.
-  6. Chạy lại `kiem_cabin.py` trên lô đã sửa và xem lại mẫu ngoài cờ (nên mở nhiều hơn 9 mục) trước khi quyết định Release.
+  6. Chạy lại `kiem_cabin.py` trên lô đã sửa và xem lại mẫu ngoài cờ (nên mở nhiều hơn 13 mục) trước khi quyết định Release.
